@@ -589,6 +589,12 @@ Also see:
 | `blackbox_disable_attitude`   | OFF      | OFF, ON                        | Exclude attitude (roll/pitch/yaw angle) data from logs.                                                                                                                  |
 | `blackbox_disable_servos`     | OFF      | OFF, ON                        | Exclude servo output data from logs. _(Requires: `USE_SERVOS`)_                                                                                                          |
 
+Notes for `blackbox_mode = ON_BATTERY`:
+
+- On RP2350 boards, the USB connection counts only while a program (for example the Betaflight App) has the port open. With a battery and USB connected but no program open, the flight controller logs.
+- The BLACKBOX mode switch does not pause a log that the battery started, also in flight. The BLACKBOX ERASE switch has no effect while a log is open. `ALWAYS` has the same limits.
+- The flight controller must monitor the battery state. If `use_vbat_alerts`, `use_cbat_alerts` and the OSD feature are all off, `ON_BATTERY` operates as `NORMAL`.
+
 Also see:
 
 - [Blackbox](/docs/wiki/guides/current/Black-Box-logging-and-usage)
