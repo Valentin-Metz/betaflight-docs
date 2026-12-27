@@ -37,6 +37,12 @@ Betaflight counts the icon and unit as part of the text. It aligns each row sepa
 right-aligned text back onto the screen if necessary. All OSD profiles share the position and alignment of an
 element. Each profile has its own visibility setting.
 
+For live readings that can gain and lose digits, the OSD keeps the widest value it has shown since arming.
+For example, when RSSI changes from `-100` to `-99` dBm and back, the OSD puts one space between the
+signal icon and `-99`. The icon and the last digit stay in their columns. A wider value can still expand
+the field. The OSD tracks each motor separately and starts over when you arm again. It never pads at
+the expense of the current reading. The app preview shows sample values, not the history of a flight.
+
 Alignment does not apply to graphics such as the artificial horizon, stick overlays and camera frame. It also
 does not apply to `OSD_SYS_*` elements such as VTX temperature and bitrate. The goggles draw those elements.
 
